@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meryem Koç — Robotics Software &amp; Research Engineer</title>
+<meta name="description" content="Meryem Koç is a robotics software and research engineer working on multi-robot SLAM, perception and autonomous navigation, from simulation to real robots.">
+<meta property="og:title" content="Meryem Koç — Robotics Software & Research Engineer">
+<meta property="og:description" content="Multi-robot SLAM, perception and autonomy — from simulation to real robots.">
+<meta property="og:image" content="https://codermery.github.io/assets/img/portrait.jpg">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // Apply saved theme before paint
+  (function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#FAFAF8; --surface:#FFFFFF; --surface-2:#F2F2EE; --border:#E3E3DD;
+  --text:#16181B; --muted:#5A6067; --faint:#8A9097;
+  --accent:#D9480F; --accent-hover:#BF3F0D; --accent-soft:rgba(217,72,15,.09); --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(22,24,27,.04), 0 8px 24px -12px rgba(22,24,27,.12);
+  --radius:18px; --wrap:1140px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#111315; --surface:#181B1E; --surface-2:#1F2327; --border:#2B3035;
+  --text:#ECEDEE; --muted:#A3A9AF; --faint:#7D848B;
+  --accent:#FF7A45; --accent-hover:#FF915F; --accent-soft:rgba(255,122,69,.13); --on-accent:#16181B;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+img,video{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:10px;z-index:100;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:8px}
+.skip:focus{left:10px}
+
+/* ---------- floating nav (pill) ---------- */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(960px,calc(100% - 24px));
+  background:rgba(28,30,33,.62);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
+.nav .bar{display:flex;align-items:center;gap:10px;height:58px;padding:0 10px 0 12px}
+.pillbtn{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+.pillbtn:hover{background:rgba(255,255,255,.24);color:#fff}
+.menu{display:flex;gap:2px;list-style:none;margin-left:auto}
+.menu a{display:block;padding:8px 13px;border-radius:10px;color:rgba(255,255,255,.88);font-weight:600;font-size:15px}
+.menu a:hover,.menu a.active{color:#fff;background:rgba(255,255,255,.12)}
+.controls{display:flex;gap:6px;align-items:center}
+.ctl{height:38px;min-width:38px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:700 14px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ctl:hover{background:rgba(255,255,255,.2)}
+.ctl svg{width:18px;height:18px}
+.ctl .moon{display:none}
+[data-theme="dark"] .ctl .moon{display:block}
+[data-theme="dark"] .ctl .sun{display:none}
+.ctl .sun{color:#FFC94A}
+.burger{display:none}
+@media (max-width:900px){
+  .menu{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:2px;padding:10px;background:rgba(28,30,33,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:16px;display:none}
+  .menu.open{display:flex}
+  .menu a{padding:12px 14px}
+  .burger{display:inline-flex}
+  .controls{margin-left:auto}
+}
+
+/* ---------- full-bleed hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#1a1a1a;color:#fff}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:26% 68%}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(10,10,12,.88) 0%,rgba(10,10,12,.55) 32%,rgba(10,10,12,.08) 62%,rgba(10,10,12,.18) 100%),
+  linear-gradient(to left,rgba(10,10,12,.35),transparent 55%)}
+.hero .inner{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:0 28px 9vh;display:flex;justify-content:flex-end}
+.hero .copy{width:min(720px,100%);text-align:center}
+.hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.role{font-size:clamp(22px,2.7vw,36px);font-weight:500;margin-top:10px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.typed{color:#FF4D2E;font-weight:700}
+.caret{display:inline-block;width:3px;height:.95em;background:#FF4D2E;margin-left:3px;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{font-size:clamp(16px,1.35vw,19px);color:rgba(255,255,255,.9);max-width:640px;margin:14px auto 0;line-height:1.55}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15.5px;border:1.5px solid var(--border);color:var(--text);background:var(--surface);transition:transform .15s,border-color .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--accent)}
+.btn svg{width:17px;height:17px}
+.hero .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero .btn:hover{background:rgba(255,255,255,.2);border-color:#fff;color:#fff}
+.hero .btn.primary,.btn.primary{background:#E8431F;border-color:#E8431F;color:#fff}
+.hero .btn.primary:hover,.btn.primary:hover{background:#C9370F;border-color:#C9370F;color:#fff}
+.hero .cap{position:absolute;left:20px;bottom:18px;z-index:1;font-size:12.5px;color:rgba(255,255,255,.7)}
+.scrollcue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:1;color:rgba(255,255,255,.75);animation:bob 2s ease-in-out infinite}
+.scrollcue svg{width:26px;height:26px}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+@media (max-width:860px){
+  .hero{display:block;min-height:0;background:#111214}
+  .hero .bg{position:relative;height:62svh;min-height:380px;object-position:14% 78%}
+  .hero::after{inset:auto 0 auto 0;top:0;height:62svh;min-height:380px;background:linear-gradient(to top,#111214 0%,rgba(17,18,20,.2) 30%,rgba(17,18,20,0) 55%,rgba(17,18,20,.45) 100%)}
+  .hero .inner{justify-content:center;padding:0 20px 56px;margin-top:-56px}
+  .hero .cap{display:none}
+  .scrollcue{display:none}
+}
+
+/* ---------- sections ---------- */
+section.sec{padding:84px 0;border-top:1px solid var(--border)}
+.sec-head{margin-bottom:34px;max-width:780px}
+.sec-head h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.sec-meta{margin-top:8px;color:var(--accent);font-weight:600;font-size:15px}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:17px}
+.label{display:flex;align-items:center;gap:12px;margin:44px 0 20px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label::after{content:"";flex:1;height:1px;background:var(--border)}
+
+/* intro media (live SLAM) */
+.intro-media{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
+.intro-media canvas{display:block;width:100%;aspect-ratio:5/3}
+.intro-media .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--border);font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.linkbtn{background:none;border:0;color:var(--accent);font:600 13.5px var(--font);cursor:pointer;padding:4px}
+.linkbtn:hover{text-decoration:underline}
+
+/* featured cards */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.feature+.feature{margin-top:24px}
+.feature:nth-of-type(even) .media{order:2}
+.media{border-radius:14px;overflow:hidden;background:var(--surface-2);aspect-ratio:16/11;position:relative}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.media.contain img{object-fit:contain;background:#111}
+.media.duo{display:grid;grid-template-rows:1fr 1fr;gap:6px;background:transparent}
+.media.duo img{border-radius:10px;object-fit:cover}
+.media .stamp{position:absolute;left:12px;top:12px;background:var(--accent);color:var(--on-accent);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.feature h3{font-size:clamp(21px,2.2vw,25px);line-height:1.25;letter-spacing:-.015em;font-weight:700;margin-bottom:10px}
+.feature p{color:var(--muted)}
+.bullets{list-style:none;margin:14px 0 16px;display:grid;gap:8px}
+.bullets li{position:relative;padding-left:22px;font-size:15.5px}
+.bullets li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.bullets b{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags span{font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted)}
+.outline{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);font-weight:600;font-size:14.5px}
+.outline:hover{background:var(--accent);color:var(--on-accent)}
+.outline svg{width:15px;height:15px}
+.media.panel{aspect-ratio:auto;min-height:100%}
+.metric-panel{position:relative;height:100%;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:26px;background:linear-gradient(135deg,#16181B,#23272C);color:#ECEDEE}
+.metric-panel .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px}
+.metric-panel .row:last-child{border-bottom:0}
+.metric-panel .k{font-size:13px;color:#A3A9AF}
+.metric-panel .v{white-space:nowrap;font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.metric-panel .v em{font-style:normal;color:#FF7A45}
+.metric-panel .v.sm{font-size:15px;font-weight:600;white-space:normal;text-align:right}
+.metric-panel .ttl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FF7A45}
+@media (max-width:820px){.feature{grid-template-columns:1fr;gap:20px;padding:18px}.feature:nth-of-type(even) .media{order:0}}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.logo{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:-.01em;margin-bottom:16px;color:#fff}
+.edu-card h3{font-size:19px;font-weight:700;line-height:1.3}
+.edu-card .deg{margin-top:6px;color:var(--text);font-weight:500}
+.edu-card .when{margin-top:4px;color:var(--faint);font-size:14.5px}
+.edu-card ul{list-style:none;margin:14px 0 0;display:grid;gap:6px;color:var(--muted);font-size:15px}
+.edu-card ul li{padding-left:16px;position:relative}
+.edu-card ul li::before{content:"–";position:absolute;left:0;color:var(--faint)}
+.edu-card .more{margin-top:auto;padding-top:16px;font-weight:600;font-size:14.5px}
+@media (max-width:900px){.edu{grid-template-columns:1fr}}
+
+/* publications */
+.pubs{display:grid;gap:16px}
+.pub{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.pub .thumb{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.pub .thumb img{width:100%;height:100%;object-fit:cover}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-bottom:8px}
+.pub h3{font-size:17.5px;line-height:1.35;font-weight:700}
+.pub .venue{margin-top:5px;color:var(--muted);font-size:15px}
+.pub .authors{margin-top:3px;color:var(--faint);font-size:14px}
+.pub .status{font-size:13.5px;font-weight:600;color:var(--muted);padding:9px 14px;border:1px dashed var(--border);border-radius:999px;white-space:nowrap}
+@media (max-width:760px){.pub{grid-template-columns:1fr;gap:14px}.pub .thumb{aspect-ratio:16/9}}
+
+/* projects */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.card .cmedia{aspect-ratio:4/3;background:var(--surface-2);overflow:hidden;position:relative}
+.card .cmedia img,.card .cmedia video{width:100%;height:100%;object-fit:cover}
+.card .cmedia.icon{display:grid;place-items:center;background:linear-gradient(135deg,var(--surface-2),var(--accent-soft))}
+.card .cmedia.icon svg{width:54px;height:54px;color:var(--accent)}
+.card .cbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:18px;font-weight:700;line-height:1.3;margin:6px 0 4px}
+.card .cmeta{font-size:13.5px;color:var(--faint)}
+.card p{margin-top:10px;color:var(--muted);font-size:15px}
+.card .award{margin-top:auto;padding-top:14px;font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:7px}
+.card .award svg{width:16px;height:16px;color:var(--accent)}
+.card[hidden]{display:none}
+.more-wrap{display:flex;justify-content:center;margin-top:30px}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.skill{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.skill .ic{width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.skill .ic svg{width:22px;height:22px}
+.skill h3{font-size:16.5px;font-weight:700;margin-bottom:8px}
+.skill ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.skill li{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+@media (max-width:980px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.skills{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;max-width:720px;margin:0 auto}
+.contact h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em}
+.contact p{color:var(--muted);font-size:17px;margin-top:12px}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:clamp(18px,2.4vw,22px);font-weight:700;padding:14px 24px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+.mail:hover{background:var(--accent-hover);color:var(--on-accent)}
+.mail svg{width:20px;height:20px}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.socials a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.socials a:hover{border-color:var(--accent);color:var(--accent)}
+.socials svg{width:20px;height:20px}
+.contact .note{margin-top:26px;font-size:15px;color:var(--faint)}
+
+footer{border-top:1px solid var(--border);padding:28px 0 36px;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* subtle reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-tr="İçeriğe geç">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="pillbtn" href="https://www.linkedin.com/in/meryemkoc">LinkedIn</a>
+    <ul class="menu" id="menu">
+      <li><a href="#home" data-tr="Ana sayfa">Home</a></li>
+      <li><a href="#research" data-tr="Araştırma">Research</a></li>
+      <li><a href="#education" data-tr="Eğitim">Education</a></li>
+      <li><a href="#publications" data-tr="Yayınlar">Publications</a></li>
+      <li><a href="#projects" data-tr="Projeler">Projects</a></li>
+      <li><a href="#contact" data-tr="İletişim">Contact</a></li>
+    </ul>
+    <div class="controls">
+      <button class="ctl" id="langBtn" type="button" aria-label="Türkçe’ye geç / Switch language">TR</button>
+      <button class="ctl" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="ctl burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <img class="bg" src="assets/img/hero-talk.jpg" alt="Meryem presenting her paper at IEEE SIU 2026 at Piri Reis University, next to the Turkish flag, with her slide on the screen." width="1536" height="1152" fetchpriority="high">
+  <div class="inner">
+    <div class="copy">
+      <h1><span data-tr="Merhaba, ben Meryem Koç">Hi, I’m Meryem Koç</span></h1>
+      <p class="role"><span data-tr="Ben bir">I am a</span> <span class="typed" id="typed">Robotics Engineer</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="intro" data-tr="Çok robotlu SLAM, algı ve otonom navigasyon üzerine çalışıyorum; bunları simülasyondan alıp gerçek dronlara, insansı robotlara ve depo robotlarına taşıyorum.">I work on multi-robot SLAM, perception and autonomous navigation, taking them from simulation onto real drones, humanoids and warehouse robots.</p>
+      <div class="btns">
+        <a class="btn primary" href="#research"><span data-tr="Araştırmayı keşfet">Explore Research</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="https://github.com/codermery">GitHub</a>
+        <a class="btn" href="#contact" data-tr="İletişim">Contact</a>
+      </div>
+    </div>
+  </div>
+  <span class="cap" data-tr="IEEE SIU 2026 sunumu · Piri Reis Üniversitesi">Presenting at IEEE SIU 2026 · Piri Reis University</span>
+  <a class="scrollcue" href="#research" aria-label="Scroll to research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="sec" id="research">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 data-tr="Çok Robotlu SLAM Araştırması">Multi-Robot SLAM Research</h2>
+      <p class="sec-meta" data-tr="Lisansüstü Araştırmacı · Yıldız Teknik Üniversitesi · 2025 – günümüz">Graduate Researcher · Yıldız Technical University · 2025 – Present</p>
+      <p data-tr="Birden fazla robot aynı haritayı paylaştığında, ortak haritayı iyileştiren bir düzeltme tek bir robotun üzerinde hareket ettiği yerel haritayı sessizce bozabilir. Tezim bu problemi çözüyor; yanında algı, hata teşhisi ve gerçek platformlarda doğrulama üzerine çalışıyorum.">When several robots share one map, a correction that improves the shared map can quietly bend the local map one robot is driving on. My thesis tackles that problem; around it I work on perception, failure diagnosis and validation on real platforms.</p>
+    </div>
+
+    <figure class="intro-media rv">
+      <canvas id="slam" role="img" aria-label="Animation: a simulated robot drives through a warehouse and builds an occupancy map from its LiDAR scans."></canvas>
+      <figcaption class="bar">
+        <span class="legend">
+          <span><i style="background:var(--accent)"></i><span data-tr="LiDAR dönüşleri">LiDAR returns</span></span>
+          <span><i style="background:#2B7A78"></i><span data-tr="Robot yolu">Robot path</span></span>
+          <span><i style="background:var(--text)"></i><span data-tr="Duvarlar">Walls</span></span>
+        </span>
+        <span><span data-tr="Canlı demo: 2D LiDAR ile haritalama">Live demo: 2D LiDAR occupancy mapping</span> · <button class="linkbtn" id="replay" type="button" data-tr="Tekrar oynat">Replay</button></span>
+      </figcaption>
+    </figure>
+
+    <p class="label rv" data-tr="Öne çıkan araştırmalar">Featured Research</p>
+
+    <article class="feature rv">
+      <div class="media contain"><img src="assets/img/mbcf.jpg" alt="Three robots’ LiDAR-inertial trajectories and point clouds, each in its own local frame before merging." loading="lazy"></div>
+      <div>
+        <p class="eyebrow" data-tr="Yüksek Lisans Tezi">M.Sc. Thesis</p>
+        <h3 data-tr="Başlangıç pozları bilinmeyen çok araçlı 3D LiDAR–IMU SLAM">Multi-vehicle 3D LiDAR–IMU SLAM under unknown initial poses</h3>
+        <p data-tr="Tüm robotlara tek bir global düzeltme dayatmak yerine alternatif düzeltme hipotezlerini koruyup birleştiren bir yöntem geliştirdim. Böylece ortak harita iyileşirken her robotun yerel haritası kararlı kalıyor.">Instead of forcing one global correction onto every robot, my method keeps alternative correction hypotheses and fuses them, so the shared map improves while each robot’s local map stays stable.</p>
+        <ul class="bullets">
+          <li data-tr="Doğrudan global geri beslemeye göre zararlı harita deformasyonunda <b>≈%54 azalma</b>">Reduced harmful map deformation by <b>≈54%</b> versus direct global feedback</li>
+          <li data-tr="Faydalı düzeltmenin <b>≈%60’ı korundu</b>">Retained <b>≈60%</b> of the beneficial correction</li>
+          <li data-tr="KITTI ve S3E üzerinde 15 robot–sekans çifti">Evaluated on 15 robot–sequence pairs from KITTI and S3E</li>
+          <li data-tr="IEEE RA-L için baş yazarlı makale hazırlanıyor">Lead-author manuscript in preparation for IEEE RA-L</li>
+        </ul>
+        <div class="tags"><span>ROS 2</span><span>LIO-SAM</span><span>GTSAM</span><span>PCL</span><span>KITTI</span><span>S3E</span></div>
+      </div>
+    </article>
+
+    <article class="feature rv">
+      <div class="media duo">
+        <img src="assets/img/humanoid-cam.jpg" alt="Isaac Sim views from the walking humanoid’s camera and a wheeled reference robot." loading="lazy">
+        <img src="assets/img/humanoid-map.jpg" alt="The simulated room and its 2D LiDAR occupancy map." loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow" data-tr="İnsansı Robotik · Hata Teşhisi">Humanoid Robotics · Failure Diagnosis</p>
+        <h3 data-tr="Yürüyen insansı robotun haritası neden kayıyor?">Why a walking humanoid’s map drifts</h3>
+        <p data-tr="Isaac Sim’de yürüyen Unitree H1 üzerinde 2D LiDAR SLAM için yer-gerçekliği değerlendirme hattı kurdum. Nedensel ablasyonlar, kaymanın asıl sebebinin gövde salınımı değil, tarama eşleştirici ile odometri önseli arasındaki çatışma olduğunu gösterdi.">I built a ground-truth evaluation pipeline for 2D LiDAR SLAM on a walking Unitree H1 in Isaac Sim. Causal ablations showed the drift came from a conflict between the scan matcher and the odometry prior, not from torso oscillation.</p>
+        <ul class="bullets">
+          <li data-tr="Kayma <b>3.79 m → 0.71 m</b>">Drift reduced from <b>3.79 m to 0.71 m</b></li>
+          <li data-tr="Çerçeve, veri ilişkilendirme, kestirici ve metrik hatalarını yürüyüş etkisinden ayıran teşhis katmanları">Diagnostics that separate frame, data-association, estimator and metric failures from gait effects</li>
+        </ul>
+        <div class="tags"><span>Isaac Sim</span><span>Unitree H1</span><span>slam_toolbox</span><span>ROS 2</span></div>
+      </div>
+    </article>
+
+    <article class="feature rv">
+      <div class="media panel">
+        <div class="metric-panel" role="img" aria-label="Benchmark results: valid deskew frames rose from 580 to 994 per 1,000; FAST-LIO2 ATE 0.349 m; three datasets.">
+          <span class="ttl" data-tr="Karşılaştırma sonuçları">Benchmark results</span>
+          <div class="row"><span class="k" data-tr="Geçerli deskew karesi / 1.000">Valid deskew frames / 1,000</span><span class="v">580 → <em>994</em></span></div>
+          <div class="row"><span class="k" data-tr="FAST-LIO2 ATE (kontrollü deney)">FAST-LIO2 ATE (controlled run)</span><span class="v"><em>0.349</em> m</span></div>
+          <div class="row"><span class="k" data-tr="Veri setleri">Datasets</span><span class="v sm">KITTI · S3E · Newer College</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" data-tr="Araştırma Yazılımı · Açık Kaynak">Research Software · Open Source</p>
+        <h3 data-tr="SLAM’in nerede başarısız olduğunu ölçen bir benchmark">A benchmark that shows where SLAM fails</h3>
+        <p data-tr="LIO-SAM ve FAST-LIO2’yi aynı koşullarda çalıştıran, Docker tabanlı, tekrarlanabilir bir ROS 2 ortamı. Amacı algoritma hatasını veri hattı hatasından ayırmak.">A reproducible, Dockerised ROS 2 environment that runs LIO-SAM and FAST-LIO2 under identical conditions, built to tell algorithm failures apart from pipeline failures.</p>
+        <ul class="bullets">
+          <li data-tr="Zaman damgası ve DDS/QoS hatalarını teşhis ederek tekrarlayan sıfırlamaları ortadan kaldırdım">Diagnosed timestamp and DDS/QoS faults and eliminated repeated resets</li>
+          <li data-tr="ATE/RPE, kapsama, örtüşme, çalışma süresi ve hata teşhisi metrikleri">ATE/RPE, coverage, overlap, runtime and failure-diagnostic metrics</li>
+        </ul>
+        <div class="tags"><span>Docker</span><span>ROS 2</span><span>FAST-LIO2</span><span>evo</span><span>DDS / QoS</span></div>
+        <a class="outline" href="https://github.com/codermery"><span data-tr="GitHub’da gör">View on GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+    </article>
+
+    <article class="feature rv">
+      <div class="media"><img src="assets/img/siu-talk.jpg" alt="Meryem presenting at IEEE SIU 2026 at Piri Reis University; the slide shows the intersection-over-union formula." loading="lazy"><span class="stamp">IEEE SIU 2026</span></div>
+      <div>
+        <p class="eyebrow" data-tr="Algı · Otonom Sürüş">Perception · Autonomous Driving</p>
+        <h3 data-tr="Gece ve nadir durumlar için hibrit uzman–genelci algı">Hybrid specialist–generalist perception for night and rare cases</h3>
+        <p data-tr="COCO ile eğitilmiş genelci bir Faster R-CNN’i CODA köşe durumlarına göre ayarlanmış uzman bir modelle birleştirdim; geç füzyon, güven eşikleri ve sınıflar arası NMS ile iki model birbirinin kör noktalarını kapatıyor.">I combined a COCO-pretrained generalist Faster R-CNN with a specialist tuned on CODA corner cases. Late fusion, confidence thresholds and cross-class NMS let each model cover the other’s blind spots.</p>
+        <ul class="bullets">
+          <li data-tr="CODA karşılaştırmasında ortalama recall <b>%12.8 → %41.6</b>">Average recall <b>12.8% → 41.6%</b> on the in-study CODA comparison</li>
+          <li data-tr="IEEE SIU 2026’da kabul edildi ve sunuldu (birinci yazar)">Accepted and presented at IEEE SIU 2026 (first author)</li>
+        </ul>
+        <div class="tags"><span>PyTorch</span><span>Faster R-CNN</span><span>COCO</span><span>CODA</span><span>NMS</span></div>
+        <a class="outline" href="#publications"><span data-tr="Yayını gör">View Publication</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+    </article>
+
+    <article class="feature rv">
+      <div class="media"><img src="assets/img/spade-drone.jpg" alt="The SPADE drone: a Livox MID-360 LiDAR in an orange 3D-printed cage on a carbon-fibre quadcopter frame." loading="lazy" style="object-position:center 40%"><span class="stamp" data-tr="1.lik">1st place</span></div>
+      <div>
+        <p class="eyebrow" data-tr="İHA Otonomisi · SPADE 2025">UAV Autonomy · SPADE 2025</p>
+        <h3 data-tr="LiDAR–ataletsel SLAM ile otonom drone navigasyonu">Autonomous drone navigation with LiDAR–inertial SLAM</h3>
+        <p data-tr="Bireysel olarak katıldığım yarışmada, orman benzeri bilinmeyen bir parkurda drone’un kendi başına uçması için Livox MID-360 ve IMU üzerinde ROS 2 tabanlı haritalama ve navigasyon geliştirdim.">Entering solo, I built ROS 2 mapping and navigation on a Livox MID-360 and IMU so the drone could fly an unknown, forest-like course on its own.</p>
+        <ul class="bullets">
+          <li data-tr="<b>1.lik</b>, SPADE Otonom Drone Navigasyon Yarışması (Coimbra, Portekiz)"><b>1st place</b>, SPADE Autonomous Drone Navigation Challenge (Coimbra, Portugal)</li>
+          <li data-tr="Önce simülasyonda, sonra kafesli parkurda fiziksel uçuşla doğrulandı">Validated in simulation, then in physical flight inside the caged course</li>
+        </ul>
+        <div class="tags"><span>Livox MID-360</span><span>IMU</span><span>ROS 2</span><span>LiDAR–inertial SLAM</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="sec" id="education">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 data-tr="Eğitim &amp; Araştırma">Education &amp; Research</h2>
+    </div>
+    <div class="edu">
+      <article class="edu-card rv">
+        <div class="logo" style="background:#1D3C7A" aria-hidden="true">YTÜ</div>
+        <h3 data-tr="Yıldız Teknik Üniversitesi">Yıldız Technical University</h3>
+        <p class="deg" data-tr="Y. Lisans, Akıllı Ulaşım Sistemleri">M.Sc., Intelligent Transportation Systems</p>
+        <p class="when" data-tr="2024 – Ocak 2027 (beklenen) · İstanbul">2024 – Jan 2027 (expected) · Istanbul</p>
+        <ul>
+          <li data-tr="Danışman: Dr. Erkan Uslu">Advisor: Dr. Erkan Uslu</li>
+          <li data-tr="Tez: çok araçlı, çok oturumlu 3D LiDAR–IMU SLAM">Thesis: multi-vehicle, multi-session 3D LiDAR–IMU SLAM</li>
+        </ul>
+        <a class="more" href="https://www.yildiz.edu.tr" data-tr="Ayrıntılar →">Details →</a>
+      </article>
+      <article class="edu-card rv">
+        <div class="logo" style="background:#2E7D4F" aria-hidden="true">KOÜ</div>
+        <h3 data-tr="Kocaeli Üniversitesi">Kocaeli University</h3>
+        <p class="deg" data-tr="Lisans, Bilişim Sistemleri Mühendisliği">B.Eng., Information Systems Engineering</p>
+        <p class="when" data-tr="2020 – 2023 · Kocaeli">2020 – 2023 · Kocaeli</p>
+        <ul>
+          <li data-tr="Onur derecesiyle mezuniyet">Graduated with honours</li>
+          <li data-tr="Üniversitenin Yapay Zekâ Kulübü’nün kurucusu (2021)">Founded the university’s AI Club (2021)</li>
+        </ul>
+        <a class="more" href="https://www.kocaeli.edu.tr" data-tr="Ayrıntılar →">Details →</a>
+      </article>
+      <article class="edu-card rv">
+        <div class="logo" style="background:var(--accent)" aria-hidden="true">RAS</div>
+        <h3 data-tr="IEEE RAS · Çok Robotlu Sistemler">IEEE RAS · Multi-Robot Systems</h3>
+        <p class="deg" data-tr="Teknik Komite Üyesi">Technical Committee Member</p>
+        <p class="when" data-tr="2026 – günümüz">2026 – Present</p>
+        <ul>
+          <li data-tr="Çok robotlu algı ve haritalama topluluğu">Multi-robot perception and mapping community</li>
+          <li data-tr="Kurucusu olduğum DEPTRON robotik takımı (2024–2026)">Founder of the DEPTRON robotics team (2024–2026)</li>
+        </ul>
+        <a class="more" href="https://www.ieee-ras.org" data-tr="Ayrıntılar →">Details →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="sec" id="publications">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 data-tr="Yayınlar &amp; Sunumlar">Publications &amp; Talks</h2>
+    </div>
+    <div class="pubs">
+      <article class="pub rv">
+        <div class="thumb"><img src="assets/img/perception-night.jpg" alt="Night street scene comparing baseline and hybrid detections." loading="lazy" style="object-position:right"></div>
+        <div>
+          <span class="badge">IEEE</span>
+          <h3>Safety-Oriented Hybrid Specialist–Generalist Perception Framework for Autonomous Driving</h3>
+          <p class="venue" data-tr="IEEE SIU, 2026 · kabul edildi ve sunuldu">IEEE SIU, 2026 · accepted and presented</p>
+          <p class="authors"><b>M. Koç</b>, H. O. İlhan, E. Uslu</p>
+        </div>
+        <a class="outline" style="margin-top:0" href="https://orcid.org/0009-0002-8084-9321"><span data-tr="Yayını gör">View Publication</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </article>
+      <article class="pub rv">
+        <div class="thumb"><img src="assets/img/turtlebot.jpg" alt="A 2D occupancy map built by a TurtleBot in RViz." loading="lazy"></div>
+        <div>
+          <span class="badge">YTU</span>
+          <h3>Collaborative Graph-Based SLAM and Coordinated Exploration</h3>
+          <p class="venue" data-tr="YTÜ Lisansüstü Sempozyumu, 2026 · dergi değerlendirmesine seçildi">YTU Graduate Symposium, 2026 · selected for journal evaluation</p>
+          <p class="authors"><b>M. Koç</b></p>
+        </div>
+        <span class="status" data-tr="Sunuldu">Presented</span>
+      </article>
+      <article class="pub rv">
+        <div class="thumb"><img src="assets/img/mbcf.jpg" alt="Multi-robot LiDAR-inertial trajectories." loading="lazy" style="background:#111;object-fit:contain"></div>
+        <div>
+          <span class="badge">IEEE RA-L</span>
+          <h3 data-tr="Çok robotlu 3D LiDAR–ataletsel SLAM (tezden türetilen makale)">Multi-Robot 3D LiDAR–Inertial SLAM (manuscript from the M.Sc. thesis)</h3>
+          <p class="venue" data-tr="IEEE Robotics and Automation Letters hedefleniyor">Targeting IEEE Robotics and Automation Letters</p>
+          <p class="authors"><b>M. Koç</b> et al.</p>
+        </div>
+        <span class="status" data-tr="Hazırlanıyor">In preparation</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 data-tr="Projeler, Yarışmalar &amp; Endüstri">Projects, Competitions &amp; Industry</h2>
+      <p data-tr="Kurduğum takımlar, yarıştığım robotlar ve endüstride yazdığım yazılımlar.">Teams I built, robots I competed with, and software I wrote in industry.</p>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card rv">
+        <div class="cmedia"><video src="assets/video/nova.mp4" poster="assets/img/nova-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="NOVA, the warehouse robot, driving autonomously through a dark hall with its LED strip lit." style="object-position:center 60%"></video></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Depo AMR’si · Kurucu">Warehouse AMR · Founder</span>
+          <h3 data-tr="NOVA — DEPTRON">NOVA — DEPTRON</h3>
+          <span class="cmeta">ROS 2 · Nav2 · Jetson Orin NX · RPLIDAR · Mecanum</span>
+          <p data-tr="DEPTRON’u sıfırdan kurdum ve NOVA’nın tüm sistem mimarisini üstlendim: SLAM, navigasyon, algı, gömülü kontrol ve motor elektroniği.">I founded DEPTRON from zero and owned NOVA’s full system architecture: SLAM, navigation, perception, embedded control and motor electronics.</p>
+          <span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span data-tr="Teknofest 2025 finalisti">Teknofest 2025 finalist</span></span>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cmedia"><img src="assets/img/portrait.jpg" alt="Meryem with DEPTRON’s mobile manipulator, a grey 3D-printed arm on a mecanum base, at RoboCup German Open." loading="lazy" style="object-position:center 35%"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Mobil Manipülasyon">Mobile Manipulation</span>
+          <h3 data-tr="RoboCup German Open 2026">RoboCup German Open 2026</h3>
+          <span class="cmeta">MoveIt · URDF / SRDF · Navigation · Perception</span>
+          <p data-tr="Smart Manufacturing Ligi’nde navigasyon, algı, robot kol ve donanım entegrasyonunun teknik koordinasyonu.">Technical coordination of navigation, perception, arm and hardware integration in the Smart Manufacturing League.</p>
+          <span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span data-tr="Finalist · Smart Manufacturing Ligi">Finalist · Smart Manufacturing League</span></span>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cmedia"><img src="assets/img/sdv-team.jpg" alt="The team holding certificates at the Eclipse SDV Hackathon award ceremony." loading="lazy"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Yazılım Tanımlı Araç">Software-Defined Vehicle</span>
+          <h3 data-tr="Battery Thermal Guardian — Eclipse SDV">Battery Thermal Guardian — Eclipse SDV</h3>
+          <span class="cmeta">MXChip AZ3166 · ThreadX · MQTT · React / TypeScript</span>
+          <p data-tr="Gerçek termal anomalileri sensör ve iletişim hatalarından ayıran sistem. Firmware temeli, MQTT telemetrisi ve izleme paneli bana aitti.">A system that separates real battery thermal anomalies from sensor and communication faults. I built the firmware base, MQTT telemetry and the monitoring dashboard.</p>
+          <span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span data-tr="2.lik · Innovation Track, Friedrichshafen">2nd place · Innovation Track, Friedrichshafen</span></span>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cmedia"><img src="assets/img/robocup-team.jpg" alt="DEPTRON team at RoboCup German Open with the Turkish flag and YTU banner among many competition robots." loading="lazy"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Takım Liderliği">Team Leadership</span>
+          <h3 data-tr="DEPTRON Robotics">DEPTRON Robotics</h3>
+          <span class="cmeta" data-tr="Kurucu, Takım Lideri &amp; Sistem Mimarı · 2024 – 2026">Founder, Team Lead &amp; System Architect · 2024 – 2026</span>
+          <p data-tr="Kendi kaynaklarıyla kurulan çok disiplinli bir takım: yazılım, gömülü ve donanım mühendislerini işe alma, eğitme ve yönetme; RoboCup, Teknofest, ICRA BARN ve Eclipse SDV’de takımı temsil etme.">A self-funded multidisciplinary team: recruiting, training and leading engineers across software, embedded and hardware, and leading the team at RoboCup, Teknofest, ICRA BARN and Eclipse SDV.</p>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cmedia"><img src="assets/img/spade-cage.jpg" alt="Inside the SPADE flight cage: a laptop showing the LiDAR point cloud and a radio controller." loading="lazy" style="object-position:center 60%"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="İHA Saha Testi">UAV Field Testing</span>
+          <h3 data-tr="SPADE uçuş kafesi">SPADE flight cage</h3>
+          <span class="cmeta">Livox MID-360 · ROS 2 · RViz</span>
+          <p data-tr="Gerçek zamanlı nokta bulutu, yer istasyonu ve fiziksel uçuş testleri — simülasyondan gerçek uçuşa geçiş.">Live point clouds, a ground station and physical flight tests — the move from simulation to real flight.</p>
+          <span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span data-tr="Bireysel 1.lik">1st place, solo entry</span></span>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cmedia icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5v6M8 10h8M9 21l3-7.5 3 7.5"/></svg></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Endüstri · İnsansı Robot">Industry · Humanoid</span>
+          <h3>Pixel Cybernetics</h3>
+          <span class="cmeta" data-tr="Robotik Yapay Zekâ Mühendisi · 2024 – 2025">Robotics AI Engineer · 2024 – 2025</span>
+          <p data-tr="Geliştirilmekte olan bir insansı platform için ROS/ROS 2 ve gömülü yazılım; robot kol ve insansı modeller için MoveIt kurulumları.">ROS/ROS 2 and embedded software for a humanoid platform in development, plus MoveIt set-ups for arm and humanoid models.</p>
+        </div>
+      </article>
+
+      <!-- revealed by "View more" -->
+      <article class="card" hidden>
+        <div class="cmedia icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Navigasyon">Navigation</span>
+          <h3>ICRA 2026 BARN Challenge</h3>
+          <span class="cmeta" data-tr="Simülasyon aşaması · skor 0.3392">Simulation stage · score 0.3392</span>
+          <p data-tr="Dar ve engelli ortamlarda yerel planlayıcı ayarı; çarpışma, zaman aşımı ve kurtarma davranışlarının analizi.">Local-planner tuning for narrow, cluttered maps, with analysis of collisions, timeouts and recovery.</p>
+          <span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span data-tr="10.luk">10th place</span></span>
+        </div>
+      </article>
+      <article class="card" hidden>
+        <div class="cmedia"><img src="assets/img/realsense.jpg" alt="Intel RealSense viewer showing depth and colour streams." loading="lazy"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Sensör">Sensor</span>
+          <h3>RealSense D455 · RGB-D</h3>
+          <span class="cmeta">librealsense · Point clouds · Linux</span>
+          <p data-tr="Renk, derinlik ve 3D nokta bulutu akışları; sürücü, udev kuralları ve görüntüleyici hata ayıklama.">Colour, depth and 3D point-cloud streams, with driver, udev-rule and viewer debugging.</p>
+        </div>
+      </article>
+      <article class="card" hidden>
+        <div class="cmedia"><img src="assets/img/turtlebot.jpg" alt="Laptop running a TurtleBot3 GMapping occupancy map in RViz." loading="lazy" style="object-position:center 55%"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Çok Robotlu Navigasyon">Multi-Robot Navigation</span>
+          <h3 data-tr="TurtleBot haritalama &amp; lider–takipçi">TurtleBot mapping &amp; leader–follower</h3>
+          <span class="cmeta">ROS 2 · Gazebo · GMapping · RViz</span>
+          <p data-tr="Gazebo’da bir binanın 2D doluluk haritası ve çok robotlu takip davranışı.">2D occupancy mapping of a building in Gazebo and a multi-robot following behaviour.</p>
+        </div>
+      </article>
+      <article class="card" hidden>
+        <div class="cmedia"><img src="assets/img/xmint.jpg" alt="RViz showing a robot arm above a yellow maze." loading="lazy" style="background:#333;object-fit:contain"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Manipülasyon">Manipulation</span>
+          <h3 data-tr="XMINT robot kolu · labirent">XMINT robot arm · maze</h3>
+          <span class="cmeta">ROS · Gazebo · MoveIt · 2021</span>
+          <p data-tr="Robot kolu ile labirent görevi; Catkin/CMake, launch otomasyonu ve entegrasyon hata ayıklama.">A robot-arm maze task with Catkin/CMake, launch automation and integration debugging.</p>
+        </div>
+      </article>
+      <article class="card" hidden>
+        <div class="cmedia"><img src="assets/img/aurora.jpg" alt="The YTU Aurora fixed-wing UAV on a running track." loading="lazy"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="İHA">UAV</span>
+          <h3>YTU Aurora</h3>
+          <span class="cmeta">Pixhawk · ArduPilot · MAVROS · OpenCV</span>
+          <p data-tr="Sabit kanat ve çok rotorlu görev yazılımı ve bilgisayarlı görü.">Mission software and computer vision for fixed-wing and multirotor UAVs.</p>
+          <span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span data-tr="Teknofest finalisti &amp; yarı finalisti">Teknofest finalist &amp; semifinalist</span></span>
+        </div>
+      </article>
+      <article class="card" hidden>
+        <div class="cmedia"><img src="assets/img/astrid.jpg" alt="The YTU Astrid autonomous car chassis." loading="lazy"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Otonom Araç">Autonomous Vehicle</span>
+          <h3>YTU Astrid</h3>
+          <span class="cmeta">CAN · UART · I²C · C/C++</span>
+          <p data-tr="Otonom araç için gömülü yazılım mimarisi ve alt sistem haberleşmesi.">Embedded software architecture and subsystem communication for an autonomous car.</p>
+          <span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span data-tr="Teknofest Robotaksi yarı finalisti">Teknofest Robotaxi semifinalist</span></span>
+        </div>
+      </article>
+      <article class="card" hidden>
+        <div class="cmedia"><img src="assets/img/wearable.jpg" alt="A hand holding a small wearable circuit board with a green LED." loading="lazy" style="object-position:center 60%"></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Endüstri · Gömülü">Industry · Embedded</span>
+          <h3>Medron Technology</h3>
+          <span class="cmeta" data-tr="Gömülü Yazılım Geliştirici · 2022 – 2023">Embedded Software Developer · 2022 – 2023</span>
+          <p data-tr="Giyilebilir ve endüstriyel güvenlik sistemleri için ESP32 tabanlı yazılım: Wi-Fi/MQTT, Bluetooth, seri haberleşme.">ESP32 firmware for wearable and industrial safety systems: Wi-Fi/MQTT, Bluetooth and serial interfaces.</p>
+        </div>
+      </article>
+      <article class="card" hidden>
+        <div class="cmedia icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <div class="cbody">
+          <span class="cat" data-tr="Uygulamalı Yapay Zekâ">Applied AI</span>
+          <h3 data-tr="LLM kariyer platformu">LLM career platform</h3>
+          <span class="cmeta">Meta Llama Hackathon 2025</span>
+          <p data-tr="Otomatik CV analizi, anlamsal iş eşleştirme ve mülakat hazırlığı.">Automated CV analysis, semantic job matching and interview preparation.</p>
+          <span class="award"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span data-tr="Finalist">Finalist</span></span>
+        </div>
+      </article>
+    </div>
+    <div class="more-wrap">
+      <button class="btn" id="moreBtn" type="button" aria-controls="cards" aria-expanded="false"><span data-tr="Diğer projeleri göster">View more projects</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 data-tr="Teknik Yetenekler">Technical Skills</h2>
+    </div>
+    <div class="skills">
+      <article class="skill rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><h3 data-tr="Programlama">Programming</h3><ul><li>C++</li><li>Python</li><li>C</li><li>Bash</li><li>SQL</li></ul></article>
+      <article class="skill rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l2.8 8.3M16 7.5l-2.8 8.3M8.5 6h7"/></svg></div><h3 data-tr="Robot Ara Katmanı">Robot Middleware</h3><ul><li>ROS 2</li><li>ROS</li><li>TF / TF2</li><li>Nav2</li><li>MoveIt</li><li>rosbag</li><li>DDS / QoS</li></ul></article>
+      <article class="skill rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg></div><h3 data-tr="SLAM &amp; Kestirim">SLAM &amp; Estimation</h3><ul><li>LIO-SAM</li><li>FAST-LIO2</li><li>GTSAM</li><li>GNC-TLS</li><li>PCL</li><li>slam_toolbox</li><li data-tr="Poz-graf optimizasyonu">Pose-graph optimisation</li><li data-tr="Sensör füzyonu">Sensor fusion</li></ul></article>
+      <article class="skill rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-tr="Algı &amp; Öğrenme">Perception &amp; Learning</h3><ul><li>PyTorch</li><li>TensorFlow</li><li>OpenCV</li><li>YOLO</li><li>Faster R-CNN</li></ul></article>
+      <article class="skill rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><h3 data-tr="Simülasyon &amp; Değerlendirme">Simulation &amp; Evaluation</h3><ul><li>Isaac Sim</li><li>Gazebo</li><li>CARLA</li><li>RViz</li><li>Docker</li><li>evo</li><li>KITTI</li><li>S3E</li></ul></article>
+      <article class="skill rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3 data-tr="Gömülü &amp; Donanım">Embedded &amp; Hardware</h3><ul><li>Jetson Orin NX</li><li>ESP32</li><li>Raspberry Pi</li><li>Pixhawk</li><li>STM32</li></ul></article>
+      <article class="skill rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></div><h3 data-tr="Haberleşme">Interfaces &amp; Comms</h3><ul><li>CAN</li><li>UART</li><li>I²C</li><li>SPI</li><li>MQTT</li><li>GPIO</li></ul></article>
+      <article class="skill rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><h3 data-tr="Diller">Languages</h3><ul><li data-tr="Türkçe (ana dil)">Turkish (native)</li><li data-tr="İngilizce (B2)">English (B2)</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec" id="contact">
+  <div class="wrap contact rv">
+    <h2 data-tr="İletişim">Contact</h2>
+    <p data-tr="Robot algısı, SLAM ve otonomi alanlarında doktora pozisyonlarına, araştırma rollerine ve iş birliklerine açığım.">I’m open to PhD positions, research roles and collaborations in robot perception, SLAM and autonomy.</p>
+    <a class="mail" href="mailto:meryem.koc.coder@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>meryem.koc.coder@gmail.com</a>
+    <div class="socials">
+      <a href="https://github.com/codermery" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/meryemkoc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+      <a href="https://orcid.org/0009-0002-8084-9321" aria-label="ORCID"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM8.1 17.5H6.6V7.4h1.5v10.1zM7.3 6.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm3.3 1.1h4c3.8 0 5.5 2.7 5.5 5.1 0 2.6-2 5.1-5.5 5.1h-4V7.4zm1.5 1.3v7.5h2.4c3.4 0 4.1-2.6 4.1-3.8 0-1.9-1.2-3.8-4.2-3.8h-2.3z"/></svg></a>
+    </div>
+    <p class="note" data-tr="Robotik dışında öğrenci takımlarına destek oluyorum; Kocaeli Üniversitesi Yapay Zekâ Kulübü’nü kurdum.">Outside research I support student robotics teams, and I founded the Kocaeli University AI Club.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span data-tr="Hazırlayan">Made by</span> <a href="https://www.linkedin.com/in/meryemkoc">Meryem Koç</a></span>
+    <span data-tr="© 2026 Meryem Koç. Tüm hakları saklıdır.">© 2026 Meryem Koç. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+
+  /* ---------- nav: scrolled border, active link, mobile menu ---------- */
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('.menu a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 6);
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top <= 120) cur = s;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  links.forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
+
+  /* ---------- theme toggle ---------- */
+  const themeBtn = document.getElementById('themeBtn');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = t => { root.setAttribute('data-theme', t); metaTheme.content = t === 'dark' ? '#111315' : '#FAFAF8'; if (window.__redrawSlam) window.__redrawSlam(); };
+  applyTheme(root.getAttribute('data-theme') || 'light');
+  themeBtn.addEventListener('click', () => { const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; applyTheme(t); store.set('theme', t); });
+
+  /* ---------- language toggle (EN / TR) ---------- */
+  const langBtn = document.getElementById('langBtn');
+  const tEls = [...document.querySelectorAll('[data-tr]')];
+  tEls.forEach(el => { el.dataset.en = el.innerHTML; });
+  const setLang = l => {
+    tEls.forEach(el => { el.innerHTML = l === 'tr' ? el.dataset.tr : el.dataset.en; });
+    root.lang = l; langBtn.textContent = l === 'tr' ? 'EN' : 'TR';
+    langBtn.setAttribute('aria-label', l === 'tr' ? 'Switch to English' : 'Türkçe’ye geç');
+    document.title = l === 'tr' ? 'Meryem Koç — Robotik Yazılım & Araştırma Mühendisi' : 'Meryem Koç — Robotics Software & Research Engineer';
+  };
+  const qp = new URLSearchParams(location.search).get('lang');
+  let lang = qp === 'tr' || qp === 'en' ? qp : (store.get('lang') || 'en');
+  if (lang === 'tr') setLang('tr');
+  langBtn.addEventListener('click', () => { lang = lang === 'tr' ? 'en' : 'tr'; setLang(lang); store.set('lang', lang); });
+
+
+  /* ---------- typewriter role ---------- */
+  const typedEl = document.getElementById('typed');
+  const roles = { en:['Robotics Engineer','SLAM Researcher','Perception Engineer','Robot Builder'], tr:['Robotik Mühendisiyim','SLAM Araştırmacısıyım','Algı Mühendisiyim','Robot Geliştiriciyim'] };
+  const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ri = 0, ci = 0, del = false;
+  const tick = () => {
+    const list = roles[document.documentElement.lang === 'tr' ? 'tr' : 'en'];
+    const word = list[ri % list.length];
+    if (reduceM) { typedEl.textContent = list[0]; return; }
+    ci += del ? -1 : 1;
+    typedEl.textContent = word.slice(0, ci);
+    let wait = del ? 45 : 85;
+    if (!del && ci >= word.length) { del = true; wait = 1800; }
+    else if (del && ci <= 0) { del = false; ri++; wait = 350; }
+    setTimeout(tick, wait);
+  };
+  setTimeout(tick, 600);
+
+  /* ---------- "view more" projects ---------- */
+  const moreBtn = document.getElementById('moreBtn');
+  const hiddenCards = [...document.querySelectorAll('#cards .card[hidden]')];
+  moreBtn.addEventListener('click', () => {
+    const open = moreBtn.getAttribute('aria-expanded') === 'true';
+    hiddenCards.forEach(c => { c.hidden = open; });
+    moreBtn.setAttribute('aria-expanded', String(!open));
+    const lbl = moreBtn.querySelector('span');
+    lbl.dataset.en = open ? 'View more projects' : 'Show fewer projects';
+    lbl.dataset.tr = open ? 'Diğer projeleri göster' : 'Daha az göster';
+    lbl.innerHTML = lang === 'tr' ? lbl.dataset.tr : lbl.dataset.en;
+    moreBtn.querySelector('svg').style.transform = open ? '' : 'rotate(180deg)';
+  });
+
+  /* ---------- subtle reveal ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rvs = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) rvs.forEach(e => e.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+    rvs.forEach(e => io.observe(e));
+  }
+
+  /* ---------- videos: pause when off-screen ---------- */
+  document.querySelectorAll('video[autoplay]').forEach(v => {
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); }).observe(v);
+  });
+
+  /* ---------- live SLAM demo ---------- */
+  const cv = document.getElementById('slam'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = 120, H = 72, RES = 2, COLS = W*RES, ROWS = H*RES;
+  const segs = []; const line=(a,b,c,d)=>segs.push([a,b,c,d]); const box=(x,y,w,h)=>{line(x,y,x+w,y);line(x+w,y,x+w,y+h);line(x+w,y+h,x,y+h);line(x,y+h,x,y)};
+  box(2,2,116,68); line(44,2,44,28); line(44,38,44,70); line(44,40,74,40); line(84,40,118,40); line(86,2,86,16); line(86,24,86,40);
+  box(12,12,6,22); box(26,12,6,22); box(12,47,22,5); box(12,58,22,5); box(58,14,12,8); box(100,9,10,5); box(96,29,14,4); box(60,52,4,4); box(96,52,4,4); box(78,60,6,5);
+  const wp=[[22,40],[8,40],[8,7],[22,7],[22,38],[38,38],[38,7],[38,33],[52,33],[52,8],[79,8],[79,20],[92,20],[114,20],[114,7],[92,7],[92,20],[79,20],[79,48],[112,46],[112,66],[88,67],[50,67],[50,46],[79,44],[79,34],[56,34],[38,34],[38,44],[38,67],[8,67],[8,44],[22,40]];
+  const legs=[]; let total=0; for(let i=0;i<wp.length-1;i++){const[a,b]=wp[i],[c,d]=wp[i+1];const L=Math.hypot(c-a,d-b);legs.push([a,b,c,d,L,total]);total+=L}
+  const poseAt=s=>{s=Math.min(s,total);let g=legs[legs.length-1];for(const l of legs)if(s<=l[5]+l[4]){g=l;break}const t=g[4]?(s-g[5])/g[4]:0;return[g[0]+(g[2]-g[0])*t,g[1]+(g[3]-g[1])*t,Math.atan2(g[3]-g[1],g[2]-g[0])]};
+  const cast=(ox,oy,a)=>{const dx=Math.cos(a),dy=Math.sin(a);let best=24,hit=false;for(const[x1,y1,x2,y2]of segs){const ex=x2-x1,ey=y2-y1,den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;const t=((x1-ox)*ey-(y1-oy)*ex)/den,u=((x1-ox)*dy-(y1-oy)*dx)/den;if(t>0&&t<best&&u>=0&&u<=1){best=t;hit=true}}return[best,hit]};
+  let grid=new Uint8Array(COLS*ROWS), trail=[], hits=[], dist=0, last=0, running=false, raf=0;
+  const off=document.createElement('canvas'); off.width=COLS; off.height=ROWS; const octx=off.getContext('2d'); const img=octx.createImageData(COLS,ROWS);
+  const reset=()=>{grid=new Uint8Array(COLS*ROWS);trail=[];hits=[];dist=0};
+  const mark=(x,y,v)=>{const c=Math.floor(x*RES),r=Math.floor(y*RES);if(c<0||r<0||c>=COLS||r>=ROWS)return;const i=r*COLS+c;if(v===2||grid[i]!==2)grid[i]=v};
+  const scan=(x,y,th)=>{hits=[];for(let k=0;k<180;k++){const a=th+(k/180)*Math.PI*2;const[d,h]=cast(x,y,a);const ca=Math.cos(a),sa=Math.sin(a);for(let s=0;s<d-.3;s+=.4)mark(x+ca*s,y+sa*s,1);if(h){const hx=x+ca*d,hy=y+sa*d;mark(hx+ca*.15,hy+sa*.15,2);hits.push([hx,hy])}}};
+  const hex=h=>{h=h.trim().replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
+  const pal=()=>{const cs=getComputedStyle(root);return{unk:hex(cs.getPropertyValue('--surface-2')),free:hex(cs.getPropertyValue('--surface')),wall:hex(cs.getPropertyValue('--text')),acc:cs.getPropertyValue('--accent').trim(),path:'#2B7A78'}};
+  let P=pal();
+  const fit=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.max(300,Math.round(r.width*dpr));cv.height=Math.round(cv.width*H/W)};
+  const draw=(x,y,th)=>{const d=img.data;for(let i=0;i<grid.length;i++){const c=grid[i]===2?P.wall:grid[i]===1?P.free:P.unk;d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255}
+    octx.putImageData(img,0,0);const s=cv.width/W;ctx.imageSmoothingEnabled=false;ctx.drawImage(off,0,0,cv.width,cv.height);
+    if(trail.length>1){ctx.beginPath();ctx.moveTo(trail[0][0]*s,trail[0][1]*s);for(const p of trail)ctx.lineTo(p[0]*s,p[1]*s);ctx.strokeStyle=P.path;ctx.lineWidth=Math.max(1.5,s*.35);ctx.lineJoin='round';ctx.stroke()}
+    ctx.fillStyle=P.acc;const hr=Math.max(1.4,s*.32);for(const[hx,hy]of hits)ctx.fillRect(hx*s-hr/2,hy*s-hr/2,hr,hr);
+    if(x!=null){ctx.save();ctx.translate(x*s,y*s);ctx.rotate(th);ctx.fillStyle=P.acc;ctx.beginPath();ctx.arc(0,0,s*1.4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(s*.9,0);ctx.lineTo(-s*.4,s*.6);ctx.lineTo(-s*.4,-s*.6);ctx.closePath();ctx.fill();ctx.restore()}};
+  const step=t=>{if(!running)return;const dt=last?Math.min((t-last)/1000,.05):0;last=t;dist+=15*dt;const[x,y,th]=poseAt(dist);trail.push([x,y]);scan(x,y,th);draw(x,y,th);if(dist>=total){running=false;hits=[];draw(x,y,th);return}raf=requestAnimationFrame(step)};
+  const finish=()=>{reset();for(let s=0;s<=total;s+=1.2){const[x,y,th]=poseAt(s);trail.push([x,y]);scan(x,y,th)}hits=[];const[x,y,th]=poseAt(total);draw(x,y,th)};
+  const start=()=>{cancelAnimationFrame(raf);reset();last=0;if(reduce){finish();return}running=true;raf=requestAnimationFrame(step)};
+  window.__redrawSlam=()=>{P=pal();const[x,y,th]=poseAt(dist);draw(x,y,th)};
+  fit(); draw(null);
+  let started=false;
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!started){started=true;start()}else if(e.isIntersecting&&!running&&dist<total&&started&&!reduce){running=true;last=0;raf=requestAnimationFrame(step)}else if(!e.isIntersecting&&running){running=false;cancelAnimationFrame(raf)}},{threshold:.2}).observe(cv);
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();const[x,y,th]=poseAt(dist);draw(dist?x:null,y,th)},120)});
+  document.getElementById('replay').addEventListener('click',start);
+})();
+</script>
+</body>
+</html>
